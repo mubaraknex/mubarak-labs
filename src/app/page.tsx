@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 
 const navigation = [
   { label: "About", href: "#about" },
@@ -36,6 +36,15 @@ const focusAreas = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+
+  const smoothX = useSpring(pointerX, { stiffness: 55, damping: 22 });
+  const smoothY = useSpring(pointerY, { stiffness: 55, damping: 22 });
+
+  const spaceX = useTransform(smoothX, [-1, 1], [12, -12]);
+  const spaceY = useTransform(smoothY, [-1, 1], [9, -9]);
 
   const reveal = (delay = 0) => ({
     initial: reduceMotion ? false : { opacity: 0, y: 28 },
@@ -126,8 +135,43 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <section className="relative mx-auto grid min-h-[760px] w-full max-w-7xl items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-2 md:gap-10 md:px-10 md:py-24">
+      <section onPointerMove={(event) => {
+          if (reduceMotion || event.pointerType === "touch") return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 2);
+          pointerY.set(((event.clientY - rect.top) / rect.height - 0.5) * 2);
+        }}
+        onPointerLeave={() => {
+          pointerX.set(0);
+          pointerY.set(0);
+        }}
+        className="relative mx-auto grid min-h-[760px] w-full max-w-7xl items-center gap-12 px-6 pb-20 pt-16 md:grid-cols-2 md:gap-10 md:px-10 md:py-24">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" />
+
+        <motion.div style={{ x: spaceX, y: spaceY }}
+  className="infinite-space pointer-events-none absolute inset-0 overflow-hidden"
+  aria-hidden="true"
+>
+  <div className="space-nebula space-nebula-one" />
+  <div className="space-nebula space-nebula-two" />
+
+  <div className="space-orbit space-orbit-one">
+    <span />
+  </div>
+  <div className="space-orbit space-orbit-two">
+    <span />
+  </div>
+  <div className="space-orbit space-orbit-three">
+    <span />
+  </div>
+
+  <div className="space-core" />
+
+  <span className="space-particle particle-one" />
+  <span className="space-particle particle-two" />
+  <span className="space-particle particle-three" />
+  <span className="space-particle particle-four" />
+</motion.div>
 
         <div className="pointer-events-none absolute left-[10%] top-[15%] h-80 w-80 rounded-full bg-violet-700/10 blur-[120px]" />
 
@@ -419,6 +463,9 @@ export default function Home() {
     </main>
   );
 }
+
+
+
 
 
 
