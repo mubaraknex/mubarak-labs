@@ -78,7 +78,7 @@ export default function Home() {
             href="#contact"
             className="hidden rounded-full border border-white/15 px-5 py-2.5 text-sm transition-all duration-300 hover:border-violet-400 hover:bg-violet-400/10 sm:inline-flex"
           >
-            Let&apos;s Talk <span className="ml-2">â†—</span>
+            Let&apos;s Talk <span className="ml-2">&#x2197;</span>
           </a>
 
           <button
@@ -183,7 +183,7 @@ export default function Home() {
             >
               Explore Projects
               <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">
-                â†—
+                &#x2197;
               </span>
             </a>
 
@@ -343,7 +343,7 @@ export default function Home() {
                 {item.description}
               </p>
               <div className="mt-8 text-xl text-zinc-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-violet-400">
-                â†—
+                &#x2197;
               </div>
             </motion.article>
           ))}
@@ -402,7 +402,7 @@ export default function Home() {
             href="mailto:mubaraknex@gmail.com"
             className="mt-9 inline-flex rounded-full bg-white px-7 py-4 text-sm font-medium text-black transition-all duration-300 hover:-translate-y-1 hover:bg-violet-200 hover:shadow-[0_10px_35px_rgba(167,139,250,0.15)]"
           >
-            Get in touch <span className="ml-3">â†—</span>
+            Get in touch <span className="ml-3">&#x2197;</span>
           </a>
         </motion.div>
       </section>
@@ -419,5 +419,7 @@ export default function Home() {
     </main>
   );
 }
+
+
 
 
