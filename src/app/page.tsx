@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -78,7 +78,7 @@ export default function Home() {
             href="#contact"
             className="hidden rounded-full border border-white/15 px-5 py-2.5 text-sm transition-all duration-300 hover:border-violet-400 hover:bg-violet-400/10 sm:inline-flex"
           >
-            Let&apos;s Talk <span className="ml-2">↗</span>
+            Let&apos;s Talk <span className="ml-2">â†—</span>
           </a>
 
           <button
@@ -88,7 +88,7 @@ export default function Home() {
             aria-expanded={menuOpen}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-xl text-zinc-200 md:hidden"
           >
-            {menuOpen ? "×" : "☰"}
+            {menuOpen ? "Ã—" : "â˜°"}
           </button>
         </div>
 
@@ -183,7 +183,7 @@ export default function Home() {
             >
               Explore Projects
               <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">
-                ↗
+                â†—
               </span>
             </a>
 
@@ -237,7 +237,7 @@ export default function Home() {
 
             <div className="portrait-frame relative aspect-[4/5] overflow-hidden border border-white/10 bg-[#15121c] shadow-[0_25px_100px_rgba(124,58,237,0.2)]">
               <Image
-                src="/images/mubarak-portrait-editorial.png"
+                src="/images/mubarak-new1.png"
                 alt="Mubarak wearing sunglasses"
                 fill
                 priority
@@ -343,7 +343,7 @@ export default function Home() {
                 {item.description}
               </p>
               <div className="mt-8 text-xl text-zinc-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-violet-400">
-                ↗
+                â†—
               </div>
             </motion.article>
           ))}
@@ -402,7 +402,7 @@ export default function Home() {
             href="mailto:mubaraknex@gmail.com"
             className="mt-9 inline-flex rounded-full bg-white px-7 py-4 text-sm font-medium text-black transition-all duration-300 hover:-translate-y-1 hover:bg-violet-200 hover:shadow-[0_10px_35px_rgba(167,139,250,0.15)]"
           >
-            Get in touch <span className="ml-3">↗</span>
+            Get in touch <span className="ml-3">â†—</span>
           </a>
         </motion.div>
       </section>
@@ -410,7 +410,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-white/[0.08]">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-xs text-zinc-600 md:flex-row md:items-center md:justify-between md:px-10">
-          <p>© 2026 MUBARAK LABS. All rights reserved.</p>
+          <p>Â© 2026 MUBARAK LABS. All rights reserved.</p>
           <p className="tracking-[0.2em]">
             BUILD. INNOVATE. SCALE.
           </p>
@@ -419,3 +419,5 @@ export default function Home() {
     </main>
   );
 }
+
+
